@@ -116,7 +116,7 @@ export const ProjectItem = ({ item }: { item: HomeProject }) => {
         'hover:scale-[1.02] hover:drop-shadow-sm',
         'group/card',
         'items-start',
-        'justify-center',
+        'justify-start',
       )}
     >
       {/* ── Project image (or initials placeholder) ── */}
