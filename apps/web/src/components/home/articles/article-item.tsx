@@ -15,7 +15,7 @@ export const ArticleItem = ({ item }: { item: Article }) => {
         'hover:scale-[1.02] hover:drop-shadow-sm',
         'group/card',
         'items-start',
-        'justify-center',
+        'justify-start',
       )}
     >
       {/* ── Article visual placeholder ── */}

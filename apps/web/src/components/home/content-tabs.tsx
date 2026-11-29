@@ -171,7 +171,7 @@ function ProjectsContent({ data }: { data: Project[] }) {
                 </div>
                 <div className="h-px flex-1 bg-border/60" />
               </div>
-              <div className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 place-content-center gap-6">
+              <div className="grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                 {featured.map((item) => (
                   <ProjectItem item={item} key={item.id} />
                 ))}
@@ -201,7 +201,7 @@ function ProjectsContent({ data }: { data: Project[] }) {
                 {/* ── Project grid ── */}
                 <div
                   className={cn(
-                    'grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 place-content-center gap-6',
+                    'grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6',
                   )}
                 >
                   {projects.map((item) => (
@@ -255,7 +255,7 @@ function ArticlesContent({ data }: { data: Article[] }) {
         <>
           <div
             className={cn(
-              'grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 place-content-center gap-6',
+              'grid w-full grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6',
             )}
           >
             {visibleArticles.map((item) => (
