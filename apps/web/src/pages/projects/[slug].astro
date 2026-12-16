@@ -4,6 +4,7 @@ import ArticleRenderer from '@/components/projects/ArticleRenderer.astro'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import { getProjectPages } from '@/lib/build-data'
 import { renderTiptapToHtml } from '@/lib/html-renderer'
+import { sectionToHtml } from '@/lib/rich-text'
 import { dedupeTechs } from '@/lib/techstack'
 import { formatDate } from '@/utils/formater'
 
@@ -37,7 +38,9 @@ const caseStudy = [
   { heading: 'My role', body: typedProject.role },
   { heading: 'Technical choices', body: typedProject.tech_choices },
   { heading: 'Outcome', body: typedProject.outcome },
-].filter((section): section is { heading: string; body: string } => Boolean(section.body?.trim()))
+]
+  .map((section) => ({ heading: section.heading, html: sectionToHtml(section.body) }))
+  .filter((section) => section.html !== '')
 const screenshots = (typedProject.screenshots ?? []).filter(Boolean)
 
 const projectTitle = typedProject.title ?? 'Untitled Project'
@@ -115,7 +118,12 @@ const jsonLdProject = {
           {caseStudy.map((section) => (
             <section>
               <h2 class="text-2xl font-bold mb-3">{section.heading}</h2>
-              <p class="text-base leading-relaxed whitespace-pre-line text-foreground/90">{section.body}</p>
+              <div
+                class="prose prose-lg dark:prose-invert max-w-none text-foreground/90
+                  prose-a:text-primary prose-a:underline-offset-4
+                  prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded"
+                set:html={section.html}
+              />
             </section>
           ))}
         </div>

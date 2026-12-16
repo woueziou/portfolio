@@ -1,0 +1,36 @@
+---
+import { ArrowLeft } from 'lucide-react'
+import RoadmapBoard from '@/components/roadmap/RoadmapBoard'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Feuille de route IA 2027 — Taas S. Ekpaye"
+  description="Ma feuille de route 2027 pour me spécialiser en évaluation, sécurité et conformité des systèmes d’IA : calendrier, certifications, projets et budget, avec ma progression en direct."
+>
+  <div class="antialiased bg-noise font-baufra min-h-screen">
+    <nav class="sticky top-0 z-40 bg-background/80 backdrop-blur-md border-b border-border">
+      <div class="container mx-auto px-4 py-3 flex items-center">
+        <a
+          href="/"
+          class="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          Back to Portfolio
+        </a>
+      </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12 max-w-6xl">
+      <header class="mb-10">
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-4">Ma feuille de route IA 2027</h1>
+        <p class="text-lg text-muted-foreground max-w-3xl">
+          Évaluation, sécurité et conformité des systèmes d’IA : ce que j’apprends, les certifications que je vise et
+          les projets que je construis, mois par mois.
+        </p>
+      </header>
+
+      <RoadmapBoard client:load />
+    </main>
+  </div>
+</BaseLayout>
