@@ -235,4 +235,24 @@ describe('renderTiptapToHtml', () => {
     expect(html).toContain('<ul>')
     expect(html).toContain('<li>')
   })
+
+  it('drops unsafe link schemes', () => {
+    const content = {
+      type: 'doc',
+      content: [
+        {
+          type: 'paragraph',
+          content: [
+            {
+              type: 'text',
+              text: 'x',
+              marks: [{ type: 'link', attrs: { href: 'javascript:alert(1)' } }],
+            },
+          ],
+        },
+      ],
+    }
+    expect(renderTiptapToHtml(content)).toContain('href="#"')
+    expect(renderTiptapToHtml(content)).not.toContain('javascript')
+  })
 })

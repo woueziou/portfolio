@@ -47,7 +47,9 @@ function renderMarks(text: string, marks?: TipTapNode['marks']): string {
         result = `<code>${result}</code>`
         break
       case 'link': {
-        const href = (mark.attrs?.href as string) || '#'
+        const rawHref = (mark.attrs?.href as string) || '#'
+        // Only web, mail, phone and relative links; anything else (javascript:, data:) is dropped
+        const href = /^(https?:|mailto:|tel:|\/|#)/i.test(rawHref.trim()) ? rawHref : '#'
         const target = (mark.attrs?.target as string) || '_blank'
         result = `<a href="${escapeHtml(href)}" target="${target}" rel="noopener noreferrer">${result}</a>`
         break

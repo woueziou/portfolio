@@ -35,6 +35,7 @@ import {
 } from '@/components/ui/command'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import RichTextField from '@/components/admin/RichTextField'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import {
   Select,
@@ -721,13 +722,11 @@ export default function ProjectForm({
           ).map(([field, label, placeholder]) => (
             <div key={field} className="space-y-2">
               <Label htmlFor={field}>{label}</Label>
-              <Textarea
+              <RichTextField
                 id={field}
                 value={formData[field]}
-                onChange={(e) => setFormData((prev) => ({ ...prev, [field]: e.target.value }))}
-                rows={4}
+                onChange={(next) => setFormData((prev) => ({ ...prev, [field]: next }))}
                 placeholder={placeholder}
-                className="border-0 bg-muted/50 resize-y"
               />
             </div>
           ))}

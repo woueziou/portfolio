@@ -21,6 +21,9 @@ export const publicationStatusEnum = z.enum(['draft', 'published', 'archived'])
 // Project state enum (lifecycle)
 export const projectStateEnum = z.enum(['ongoing', 'finished', 'production'])
 
+// Case-study sections store a serialized rich-text document, which is larger than the text it holds
+const CASE_STUDY_MAX = 20000
+
 // Create project schema
 export const createProjectSchema = z.object({
   title: z.string().min(1, 'Title is required').max(200, 'Title must be less than 200 characters'),
@@ -40,10 +43,10 @@ export const createProjectSchema = z.object({
     .min(1, 'Slug is required')
     .max(100, 'Slug must be less than 100 characters')
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase with hyphens (e.g., my-project)'),
-  problem: z.string().max(4000).optional().or(z.literal('')),
-  role: z.string().max(2000).optional().or(z.literal('')),
-  tech_choices: z.string().max(4000).optional().or(z.literal('')),
-  outcome: z.string().max(4000).optional().or(z.literal('')),
+  problem: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  role: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  tech_choices: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  outcome: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
   screenshots: z.array(z.string().url('Must be a valid URL')).optional(),
   featured: z.boolean().optional(),
   sort_order: z.number().int().optional(),
@@ -75,10 +78,10 @@ export const updateProjectSchema = z.object({
     .max(100, 'Slug must be less than 100 characters')
     .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug must be lowercase with hyphens')
     .optional(),
-  problem: z.string().max(4000).optional().or(z.literal('')),
-  role: z.string().max(2000).optional().or(z.literal('')),
-  tech_choices: z.string().max(4000).optional().or(z.literal('')),
-  outcome: z.string().max(4000).optional().or(z.literal('')),
+  problem: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  role: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  tech_choices: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
+  outcome: z.string().max(CASE_STUDY_MAX).optional().or(z.literal('')),
   screenshots: z.array(z.string().url('Must be a valid URL')).optional(),
   featured: z.boolean().optional(),
   sort_order: z.number().int().optional(),
