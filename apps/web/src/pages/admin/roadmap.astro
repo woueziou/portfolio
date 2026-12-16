@@ -1,0 +1,25 @@
+---
+import RoadmapBoard from '@/components/roadmap/RoadmapBoard'
+import AdminLayout from '@/layouts/AdminLayout.astro'
+---
+
+<AdminLayout title="Roadmap" activeItem="roadmap">
+  <div class="space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-semibold text-foreground">Roadmap</h1>
+        <p class="mt-0.5 text-sm text-muted-foreground">
+          Coche tes étapes et ton budget : c’est enregistré tout de suite et visible sur la page publique.
+        </p>
+      </div>
+      <a
+        href="/roadmap"
+        class="text-sm text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
+      >
+        Voir la page publique
+      </a>
+    </div>
+
+    <RoadmapBoard client:load editable />
+  </div>
+</AdminLayout>
