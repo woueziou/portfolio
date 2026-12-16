@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feuille de route IA 2027</title>
+<meta name="claude:search" content="Calendrier interactif de progression sur 13 mois pour devenir ingénieur en évaluation, sécurité et conformité de l'IA. On coche les tâches mois par mois, on suit les vidéos de décembre, les certifications, les projets de portfolio et un budget calculé en dollars et en FCFA. Ressemble à un tracker de formation ou à une roadmap d'apprentissage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0d0d0d,#eef5f1);--mut:light-dark(#4a5550,#a9bdb3);--em:#00a86b;--emd:light-dark(#00804f,#3fd49a);--pk:light-dark(#ffd6e0,#5a2734);--pkink:light-dark(#5a1626,#ffd6e0);--line:light-dark(#dfe6e2,#1d3a2d);--card:light-dark(#f5faf7,#0a2219)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.05;margin:0}h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+a{color:var(--emd)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:auto}
+.scroll{overflow-x:auto}
+.lead{color:var(--mut);max-width:68ch}
+.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.t-f{background:light-dark(#d6f5e8,#0f3b2a)}.t-c{background:var(--pk);color:var(--pkink)}.t-p{background:light-dark(#fff1c2,#3d3410)}.t-v{background:light-dark(#e3e8ff,#1f2650)}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.hero{background:var(--em);color:#04140d}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.hero h1{font-size:clamp(34px,5.5vw,52px);font-weight:800}
+.hero p{max-width:52ch;margin:14px 0 0}
+.big{font-size:clamp(56px,9vw,96px);font-weight:800;line-height:1}
+.meter{height:18px;background:rgba(4,20,13,.18);border-radius:99px;overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:#04140d;width:0;transition:width .4s}
+.next{margin-top:18px;background:#ffd6e0;color:#3a0f19;border-radius:14px;padding:14px 16px}
+.next b{display:block;font-size:13px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Ma feuille de route IA 2027</h1>
+    <p>De développeur TypeScript senior à ingénieur évaluation, sécurité et conformité de l'IA, en 13 mois, à raison de 8 à 10 heures par semaine. Coche chaque étape terminée : ta progression est enregistrée dans ce navigateur.</p>
+  </div>
+  <div>
+    <div class="big" id="pct">0 %</div>
+    <div class="meter"><i id="bar"></i></div>
+    <div id="count" style="margin-top:8px"></div>
+    <div class="next"><b>Prochaine étape</b><span id="next"></span></div>
+  </div>
+</div></header>
+
+<style>
+.months{display:grid;grid-template-columns:repeat(13,minmax(64px,1fr));gap:6px}
+.mo{display:block;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px;min-height:44px}
+.mo.now{border-color:var(--ink)}
+.mo b{display:block;font-size:14px}.mo small{font-size:13px;color:var(--mut)}
+.mo .meter{height:8px;background:var(--line);margin-top:6px}.mo .meter i{background:var(--em)}
+</style>
+<nav class="band" style="padding-bottom:0"><div class="wrap">
+  <div class="scroll"><div class="months" id="months"></div></div>
+</div></nav>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;margin-top:24px}
+.m{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--card)}
+.m.now{border-color:var(--em)}
+.m header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.m h3{font-size:24px;font-weight:800}
+.m .goal{color:var(--mut);margin:6px 0 10px;font-size:15px}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.task input{width:22px;height:22px;margin-top:2px;accent-color:var(--em);flex:none}
+.task label{flex:1;cursor:pointer}
+.task.done label{color:var(--mut);text-decoration:line-through}
+.task .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center;font-size:13px}
+</style>
+<main class="band"><div class="wrap">
+  <h2>Le calendrier, mois par mois</h2>
+  <p class="lead">Décembre sert à poser les bases avec des vidéos. De janvier à décembre 2027, chaque mois a un objectif, des formations, et un projet qui avance. Les étiquettes indiquent le type : formation, certification, projet ou visibilité.</p>
+  <div class="grid" id="cal"></div>
+</div></main>
+
+<style>
+.alt{background:var(--card);border-block:2px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+.list{list-style:none;padding:0;margin:18px 0 0}
+.list li{padding:14px 0;border-top:2px solid var(--line)}
+.list b{font-size:18px}
+.list p{margin:4px 0 0;color:var(--mut);font-size:15px}
+</style>
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>Les certifications visées</h2>
+    <ul class="list" id="certs"></ul>
+  </div>
+  <div>
+    <h2>Les projets de ton portfolio</h2>
+    <ul class="list" id="projs"></ul>
+  </div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;margin-top:18px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:20px}
+.tot div{border-radius:14px;padding:16px;background:var(--card);border:2px solid var(--line)}
+.tot div.hl{background:#ffd6e0;color:#3a0f19;border-color:#ffd6e0}
+.tot b{display:block;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1}
+.tot span{font-size:14px}
+.note{font-size:14px;color:var(--mut);margin-top:14px}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Le budget à prévoir</h2>
+  <p class="lead">Coche les lignes que tu comptes payer : les totaux se mettent à jour. Les postes « essentiel » sont cochés par défaut. Les vidéos, Anthropic Academy, BlueDot et les cours courts de DeepLearning.AI sont gratuits et ne figurent pas ici.</p>
+  <div class="tot">
+    <div class="hl"><span>Total sélectionné</span><b id="tUsd">0 $</b><span id="tXof"></span></div>
+    <div><span>À mettre de côté par mois sur 12 mois</span><b id="tMo">0 $</b><span id="tMoX"></span></div>
+    <div><span>Lignes sélectionnées</span><b id="tN">0</b><span>sur <span id="tAll"></span></span></div>
+  </div>
+  <table class="stack"><thead><tr><th>Inclure</th><th>Poste</th><th>Quand</th><th>Priorité</th><th>Coût</th></tr></thead><tbody id="bud"></tbody></table>
+  <p class="note">Conversion à environ 561 FCFA pour 1 $, à vérifier au moment de payer. Les montants marqués « estimation » varient selon les promotions ou ta consommation d'API ; les autres sont les prix publics relevés en décembre 2026. La certification ISO 42001 (environ 2 800 € en virtuel) est prévue pour 2028 et reste hors budget 2027.</p>
+</div></section>
+
+<footer class="band alt"><div class="wrap" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+  <p class="lead" style="margin:0">Ta progression est enregistrée dans ce navigateur. Pour la garder en sécurité ou la passer sur un autre appareil, exporte-la, puis importe le fichier là-bas.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button id="exp" type="button">Exporter ma progression</button>
+    <label for="imp" style="display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);font-weight:600;cursor:pointer">Importer un fichier</label>
+    <input id="imp" type="file" accept=".json,application/json" style="position:absolute;width:1px;height:1px;opacity:0">
+    <button id="reset" type="button">Tout remettre à zéro</button>
+  </div>
+  <p id="msg" class="note" role="status" style="width:100%;margin:0"></p>
+</div></footer>
+
+<script>
+{
+const K={f:['Formation','t-f'],c:['Certification','t-c'],p:['Projet','t-p'],v:['Visibilité','t-v']};
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const M=[
+ {k:'2026-12',n:'Déc. 2026',g:'Comprendre les idées simplement, avec des vidéos de vulgarisation, du plus facile au plus technique.',t:[
+  ['d1','f','Vulgarisation (8 min, en anglais, sous-titres possibles) : 3Blue1Brown, « Large Language Models explained briefly ». Un LLM prédit le mot suivant ; tout le reste découle de là.','https://3blue1brown.com/lessons/mini-llm'],
+  ['d2','f','Vulgarisation en français (27 min) : Science Étonnante, « Ce qui se cache derrière le fonctionnement de ChatGPT ».',yt('Science Étonnante Ce qui se cache derrière le fonctionnement de ChatGPT')],
+  ['d3','f','Vulgarisation en français (2 min chacune) : la série « L’IA expliquée simplement » : agents IA, MCP, hallucinations, RAG, tokens.','https://ayinedjimi-consultants.fr/videos/les-agents-ia-c-est-quoi-quand-l-ia-passe-a-l-action-explique-simpleme-5'],
+  ['d4','f','Vulgarisation en français (40 min) : Science Étonnante, les quatre étapes pour entraîner un LLM.',yt('Science Étonnante étapes pour entraîner un LLM')],
+  ['d5','f','Vulgarisation en français : Renaud Dékode fait le point sur l’AI Act en 2026 (ce qui s’applique déjà, ce qui est reporté).','https://podcast.ausha.co/renauddekode/il-decrypte-l-ia-depuis-l-asie-ce-qu-on-ne-voit-pas-de-france'],
+  ['d6','f','Un cran plus loin (15 min, anglais) : Barry Zhang (Anthropic), « How We Build Effective Agents ». Quand un agent est utile, et quand un simple workflow suffit.','https://youtu.be/D7_ipDqhtwk'],
+  ['d7','f','Pour finir le mois (1 h 46, anglais) : Hamel Husain et Shreya Shankar, « Why AI evals are the hottest new skill ». La vidéo la plus importante : regarde-la en deux fois, avec des notes.','https://youtu.be/BsWxPI9UM4c'],
+  ['d8','v','T’inscrire : série gratuite de 17 e-mails sur les evals, compte Anthropic Academy, et prochaine cohorte BlueDot.','https://ai.hamel.dev/eval-course'],
+  ['d9','p','Écrire une page de notes « ce que j’ai compris, avec mes mots » et créer le dépôt GitHub vide de ton projet 1.']]},
+ {k:'2027-01',n:'Janv. 2027',g:'Maîtriser l’API Claude et MCP, découvrir les evals.',t:[
+  ['j1','c','Anthropic Academy : « Claude with the Anthropic API » (environ 8 h), certificat gratuit.','https://anthropic.skilljar.com'],
+  ['j2','c','Anthropic Academy : introduction à MCP, certificat gratuit.','https://anthropic.skilljar.com'],
+  ['j3','f','Lire la série d’e-mails et la FAQ sur les evals de Hamel et Shreya.','https://hamel.dev/blog/posts/evals-faq/'],
+  ['j4','f','DeepLearning.AI : « Evaluating AI Agents » (gratuit, environ 2 h 30).','https://deeplearning.ai/short-courses/evaluating-ai-agents'],
+  ['j5','p','Projet 1 : construire l’agent de base en TypeScript (Claude Agent SDK ou Vercel AI SDK).'],
+  ['j6','v','Candidater au cours BlueDot « Frontier AI Governance ».','https://bluedot.org/courses/governance']]},
+ {k:'2027-02',n:'Févr. 2027',g:'Construire tes premières evals sur un vrai agent.',t:[
+  ['f1','f','Livre « Evals for AI Engineers » (Shankar et Husain) : chapitres 1 à 4, dont l’analyse d’erreurs.'],
+  ['f2','p','Projet 1 : écrire 50 cas de test et un LLM juge.'],
+  ['f3','p','Projet 1 : ajouter les traces avec Langfuse.'],
+  ['f4','f','Cours BlueDot (si ta candidature est acceptée) : environ 40 h sur six modules.'],
+  ['f5','v','Premier post LinkedIn : « Ce que j’ai appris en évaluant mon propre agent ».']]},
+ {k:'2027-03',n:'Mars 2027',g:'Décrocher ton premier certificat evals et terminer le projet 1.',t:[
+  ['m1','c','DeepLearning.AI Pro (un mois) : « Evaluating and Improving Agentic Applications » et son certificat.','https://www.deeplearning.ai/courses/evaluating-and-improving-agentic-applications'],
+  ['m2','p','Projet 1 : bloquer la CI si le score baisse, puis rédiger un rapport chiffré (avant / après).'],
+  ['m3','v','Publier le projet 1 sur GitHub et taasekpaye.com.']]},
+ {k:'2027-04',n:'Avr. 2027',g:'Passer du côté sécurité : apprendre à attaquer un agent.',t:[
+  ['a1','f','Finir le livre « Evals for AI Engineers ».'],
+  ['a2','f','Udemy : « Hacking AI Agents: Hands-On LLM Red Teaming » (garak, PyRIT, promptfoo, CI).','https://www.udemy.com/course/hacking-ai-agents-hands-on-llm-red-teaming/'],
+  ['a3','v','Mettre à jour ton titre LinkedIn : ingénieur IA, evals et fiabilité.']]},
+ {k:'2027-05',n:'Mai 2027',g:'Red teaming de ton propre agent.',t:[
+  ['y1','p','Projet 2 : attaquer l’agent du projet 1 et corriger les failles.'],
+  ['y2','p','Projet 2 : rapport aligné sur OWASP LLM, MITRE ATLAS et NIST AI RMF.'],
+  ['y3','f','Préparer l’AIRTP+ avec les ressources gratuites de Learn Prompting.','https://learnprompting.org/certificates/ai-red-teaming-professional-certification'],
+  ['y4','v','Post LinkedIn : « J’ai cassé mon propre agent, voici comment ».']]},
+ {k:'2027-06',n:'Juin 2027',g:'Ta première certification pratique en sécurité IA.',t:[
+  ['u1','c','Examen AIRTP+ : pratique, 24 h en ligne (299 $).','https://learnprompting.org/certificates/ai-red-teaming-professional-certification'],
+  ['u2','v','Publier le projet 2 et son rapport.']]},
+ {k:'2027-07',n:'Juil. 2027',g:'Entrer dans la conformité avec un projet accompagné.',t:[
+  ['l1','p','BlueDot « Technical AI Safety Project Sprint » (gratuit, point hebdomadaire) : y présenter ton projet 3.','https://bluedot.org/courses/technical-ai-safety-project'],
+  ['l2','f','Lire les exigences de l’AI Act pour les systèmes à haut risque (articles 9 à 15).'],
+  ['l3','p','Projet 3 : démarrer un kit TypeScript « prêt pour l’AI Act ».']]},
+ {k:'2027-08',n:'Août 2027',g:'Transformer la loi en code, et commencer à prospecter.',t:[
+  ['o1','p','Projet 3 : journalisation, supervision humaine, documentation technique générée automatiquement.'],
+  ['o2','v','Prospection LinkedIn : 5 messages par semaine à des CTO de SaaS européens.']]},
+ {k:'2027-09',n:'Sept. 2027',g:'Montrer le kit, ouvrir la révision AIGP.',t:[
+  ['s1','v','Publier le projet 3 et une étude de cas sur taasekpaye.com.'],
+  ['s2','f','Commencer la révision AIGP (Body of Knowledge 2.1).','https://iapp.org/certify/aigp/'],
+  ['s3','c','En option : certification Claude Developer (125 $), seulement si tu y as accès via une entreprise partenaire d’Anthropic.']]},
+ {k:'2027-10',n:'Oct. 2027',g:'Réviser et décrocher une première mission.',t:[
+  ['r1','f','AIGP : examens blancs et points faibles.'],
+  ['r2','p','Projet 4 : premier audit evals et conformité pour une entreprise, même à prix réduit.']]},
+ {k:'2027-11',n:'Nov. 2027',g:'La certification de gouvernance, juste avant l’échéance de l’AI Act.',t:[
+  ['n1','c','Examen AIGP, en ligne avec OnVUE (799 $ pour un non-membre).','https://iapp.org/certify/aigp/'],
+  ['n2','v','Publier l’étude de cas du projet 4.']]},
+ {k:'2027-12',n:'Déc. 2027',g:'Le 2 décembre, les obligations sur les systèmes à haut risque entrent en application.',t:[
+  ['e1','v','Bilan de l’année, mise à jour du CV, du portfolio et de LinkedIn.'],
+  ['e2','f','Décider si tu passes l’ISO 42001 Lead Implementer en 2028, selon tes missions.']]}
+];
+const CERTS=[
+ ['Certificats Anthropic Academy','Janvier 2027 · gratuit','API Claude et MCP. Ils prouvent que tu maîtrises l’outil que tu utilises déjà au quotidien.'],
+ ['Certificat BlueDot','Février 2027 · gratuit','Gouvernance de l’IA, avec des discussions animées par des professionnels du domaine.'],
+ ['Certificat DeepLearning.AI','Mars 2027 · 30 $ pour un mois de Pro','« Evaluating and Improving Agentic Applications », le cœur du métier.'],
+ ['AIRTP+ (Learn Prompting)','Juin 2027 · 299 $','Examen pratique de 24 h en red teaming. Tu dois casser de vrais systèmes, pas répondre à un QCM.'],
+ ['AIGP (IAPP)','Novembre 2027 · 799 $','La référence en gouvernance de l’IA. Aucun diplôme requis, examen en ligne.'],
+ ['ISO/IEC 42001 Lead Implementer','2028 · environ 2 800 €','À passer une fois que tu auras des missions réelles, car le titre complet exige de l’expérience.']];
+const PROJS=[
+ ['1. Agent évalué','Janvier à mars','Un agent TypeScript avec 50 cas de test, un LLM juge, des traces Langfuse et une CI qui bloque si la qualité baisse.'],
+ ['2. Rapport de red teaming','Mai et juin','Tu attaques ton propre agent, tu corriges, et tu documentes selon OWASP, MITRE ATLAS et NIST.'],
+ ['3. Kit « prêt pour l’AI Act »','Juillet à septembre','Une bibliothèque TypeScript open source : journalisation, supervision humaine, documentation technique.'],
+ ['4. Étude de cas client','Octobre et novembre','Ton premier audit réel. C’est ce projet qui convainc les prospects.']];
+const BUD=[
+ ['b1','Livre « Evals for AI Engineers » (O’Reilly)','Févr.','Essentiel',60,1,'estimation'],
+ ['b2','DeepLearning.AI Pro, un mois','Mars','Essentiel',30,1,''],
+ ['b3','Cours Udemy de red teaming','Avr.','Essentiel',20,1,'estimation, en promo'],
+ ['b4','Examen AIRTP+','Juin','Essentiel',299,1,''],
+ ['b5','API Claude et outils pour tes projets (environ 15 $ par mois)','Toute l’année','Essentiel',180,1,'estimation'],
+ ['b6','Examen AIGP (non-membre)','Nov.','Recommandé',799,1,''],
+ ['b7','Examen blanc officiel AIGP','Oct.','Optionnel',60,0,''],
+ ['b8','Un deuxième mois de DeepLearning.AI Pro','Au choix','Optionnel',30,0,''],
+ ['b9','Certification Claude Developer (si éligible)','Sept.','Optionnel',125,0,'']];
+const RATE=561,KEY='taas-roadmap-v1';
+let S={done:{},bud:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d=new Date(),NOW=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const cur=M.some(m=>m.k===NOW)?NOW:(NOW<M[0].k?M[0].k:M[M.length-1].k);
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const cal=document.getElementById('cal'),months=document.getElementById('months');
+cal.innerHTML=M.map(m=>`<article class="m${m.k===cur?' now':''}" id="m-${m.k}"><header><h3>${m.n}</h3><span class="tag" data-mc="${m.k}"></span></header><p class="goal">${esc(m.g)}</p>${m.t.map(([id,k,txt,url])=>`<div class="task" data-id="${id}"><input type="checkbox" id="c-${id}"><label for="c-${id}">${esc(txt)}<span class="row"><span class="tag ${K[k][1]}">${K[k][0]}</span>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Ouvrir le lien</a>`:''}</span></label></div>`).join('')}</article>`).join('');
+months.innerHTML=M.map(m=>`<a class="mo${m.k===cur?' now':''}" href="#m-${m.k}"><b>${m.n.replace(' 2027','').replace(' 2026',' 26')}</b><small data-ms="${m.k}"></small><div class="meter"><i data-mb="${m.k}"></i></div></a>`).join('');
+document.getElementById('certs').innerHTML=CERTS.map(c=>`<li><b>${esc(c[0])}</b> <span class="tag t-c">${esc(c[1])}</span><p>${esc(c[2])}</p></li>`).join('');
+document.getElementById('projs').innerHTML=PROJS.map(c=>`<li><b>${esc(c[0])}</b> <span class="tag t-p">${esc(c[1])}</span><p>${esc(c[2])}</p></li>`).join('');
+const bud=document.getElementById('bud');
+bud.innerHTML=BUD.map(b=>`<tr><td><input type="checkbox" id="b-${b[0]}" style="width:22px;height:22px;accent-color:var(--em)" aria-label="Inclure ${esc(b[1])}"></td><td>${esc(b[1])}${b[6]?` <span class="tag">${esc(b[6])}</span>`:''}</td><td>${esc(b[2])}</td><td>${esc(b[3])}</td><td class="n">${fmt(b[4])} $</td></tr>`).join('');
+const all=M.flatMap(m=>m.t.map(t=>({id:t[0],m:m.k,txt:t[2]})));
+function render(){
+ let n=0;
+ for(const t of all){const on=!!S.done[t.id];if(on)n++;const el=document.querySelector(`.task[data-id="${t.id}"]`);el.classList.toggle('done',on);document.getElementById('c-'+t.id).checked=on}
+ const p=Math.round(n/all.length*100);
+ document.getElementById('pct').textContent=p+' %';document.getElementById('bar').style.width=p+'%';
+ document.getElementById('count').textContent=n+' étapes terminées sur '+all.length;
+ for(const m of M){const a=m.t.length,b=m.t.filter(t=>S.done[t[0]]).length;document.querySelector(`[data-mc="${m.k}"]`).textContent=b+' / '+a;document.querySelector(`[data-ms="${m.k}"]`).textContent=b+'/'+a;document.querySelector(`[data-mb="${m.k}"]`).style.width=(b/a*100)+'%'}
+ const nx=all.find(t=>!S.done[t.id]&&t.m>=cur)||all.find(t=>!S.done[t.id]);
+ document.getElementById('next').textContent=nx?nx.txt:'Tout est terminé. Bravo, tu as tenu ta feuille de route.';
+ let tot=0,cnt=0;
+ for(const b of BUD){const on=b[0] in S.bud?S.bud[b[0]]:!!b[5];document.getElementById('b-'+b[0]).checked=on;if(on){tot+=b[4];cnt++}}
+ document.getElementById('tUsd').textContent=fmt(tot)+' $';document.getElementById('tXof').textContent='environ '+fmt(tot*RATE)+' FCFA';
+ document.getElementById('tMo').textContent=fmt(tot/12)+' $';document.getElementById('tMoX').textContent='environ '+fmt(tot*RATE/12)+' FCFA';
+ document.getElementById('tN').textContent=cnt;document.getElementById('tAll').textContent=BUD.length;
+}
+cal.addEventListener('change',e=>{const t=e.target.closest('.task');if(!t)return;S.done[t.dataset.id]=e.target.checked;save();render()});
+bud.addEventListener('change',e=>{const id=e.target.id.slice(2);S.bud[id]=e.target.checked;save();render()});
+let armed=false;const rb=document.getElementById('reset');
+rb.addEventListener('click',()=>{if(!armed){armed=true;rb.textContent='Clique encore pour confirmer';setTimeout(()=>{armed=false;rb.textContent='Tout remettre à zéro'},4000);return}S={done:{},bud:{}};save();armed=false;rb.textContent='Tout remettre à zéro';render()});
+const msg=document.getElementById('msg');
+document.getElementById('exp').addEventListener('click',async()=>{
+ const txt=JSON.stringify(S),name='progression-feuille-de-route-ia.json';
+ let framed=true;try{framed=window.self!==window.top}catch(e){}
+ if(!framed)try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='Fichier « '+name+' » enregistré dans tes téléchargements.'}catch(e){}
+ try{await navigator.clipboard.writeText(txt);msg.textContent+=(framed?'':' ')+'Ta progression est copiée dans le presse-papiers : colle-la dans un fichier texte pour la garder.'}catch(e){}
+});
+document.getElementById('imp').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o.done!=='object')throw 0;S={done:o.done||{},bud:o.bud||{}};save();render();msg.textContent='Progression importée.'}catch(x){msg.textContent='Ce fichier ne contient pas une progression valide.'}};
+ r.readAsText(f);e.target.value='';
+});
+render();
+}
+</script>
+</body>
+</html>
